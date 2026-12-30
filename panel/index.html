@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prompt Cache</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong id="chat-name">Prompt Cache</strong>
+        <button type="button" id="refresh" disabled>Refresh</button>
+      </header>
+      <dl>
+        <div><dt>Estimated time left</dt><dd id="estimate">Unknown</dd></div>
+        <div><dt>Last prompt sent</dt><dd id="last-prompt">Unknown</dd></div>
+        <div><dt>Last model request</dt><dd id="last-request">Unknown</dd></div>
+        <div><dt>Last observed cache activity</dt><dd id="last-cache">Unknown</dd></div>
+      </dl>
+      <label id="lifetime-label">Cache lifetime
+        <select id="lifetime">
+          <option value="auto">Auto</option>
+          <option value="5">5 minutes</option>
+          <option value="30">30 minutes</option>
+          <option value="60">1 hour</option>
+          <option value="720">12 hours</option>
+        </select>
+      </label>
+      <p id="note">Select a chat to see its prompt cache activity.</p>
+    </main>
+    <script src="main.js"></script>
+  </body>
+</html>

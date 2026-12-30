@@ -1,0 +1,40 @@
+{
+  "name": "openchamber-prompt-cache-sidebar",
+  "version": "1.1.0",
+  "license": "MIT",
+  "description": "Countdown for the selected chat’s prompt cache, in the right rail and Work Status.",
+  "type": "module",
+  "scripts": {
+    "build": "openchamber-guest-bundle panel/main.ts panel/main.js",
+    "check": "openchamber-guest-check .",
+    "test": "node --test service/activity.test.js"
+  },
+  "devDependencies": {
+    "@openchamber/sdk": "2.12.1"
+  },
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": { "openchamber": ">=2.12.1" },
+    "contributes": {
+      "panel": {
+        "id": "prompt-cache-sidebar",
+        "name": "Prompt Cache",
+        "icon": "fire",
+        "entry": "panel/index.html",
+        "mobile": true
+      },
+      "statusSection": {
+        "entry": "panel/index.html",
+        "title": "Prompt cache",
+        "height": 184,
+        "defaultExpanded": true,
+        "requiresProject": false
+      },
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "provides": ["opencode"]
+      }
+    }
+  }
+}

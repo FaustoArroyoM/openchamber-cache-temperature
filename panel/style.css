@@ -1,0 +1,13 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--oc-fg); font: 0.875rem/1.45 var(--oc-font, system-ui, sans-serif); }
+main { padding: 0.75rem; }
+[data-oc-surface="status"] main { padding: 0; }
+header, dl div, label { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+header strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+dl { display: grid; gap: 0.2rem; margin: 0.5rem 0; }
+dt, p, label { color: var(--oc-muted); }
+dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
+button, select { font: inherit; color: var(--oc-fg); background: var(--oc-elevated); border: 0; border-radius: 0.375rem; padding: 0.2rem 0.45rem; }
+button:enabled, select { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--oc-focus); outline-offset: 2px; }
+p { margin: 0.4rem 0 0; font-size: 0.78rem; }
