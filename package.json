@@ -1,6 +1,6 @@
 {
   "name": "openchamber-cache-temperature",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "description": "Shows how warm the selected chat's prompt cache is, using Claude's real lifetime where available.",
   "type": "module",
@@ -28,7 +28,7 @@
       "statusSection": {
         "entry": "panel/index.html",
         "title": "Cache temperature",
-        "height": 290,
+        "height": 295,
         "defaultExpanded": true,
         "requiresProject": false
       },

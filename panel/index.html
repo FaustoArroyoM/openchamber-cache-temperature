@@ -12,17 +12,23 @@
         <strong id="chat-name">Cache Temperature</strong>
         <button type="button" id="refresh" disabled>Refresh</button>
       </header>
+      <section class="card">
       <div id="reading" data-level="unknown">
         <strong id="level">Unknown</strong>
         <span id="left"></span>
       </div>
       <div id="bar" aria-hidden="true"><i id="fill"></i></div>
+      </section>
+      <section class="card">
       <dl>
         <div><dt>Lifetime</dt><dd id="source">Unknown</dd></div>
         <div><dt>Cached tokens</dt><dd id="tokens">Unknown</dd></div>
         <div><dt>Last model call</dt><dd id="last-call">Unknown</dd></div>
         <div><dt>Last prompt</dt><dd id="last-prompt">Unknown</dd></div>
       </dl>
+      </section>
+      <div class="eyebrow">Settings</div>
+      <section class="card">
       <label>Cache lifetime
         <select id="lifetime">
           <option value="auto">Auto</option>
@@ -42,6 +48,7 @@
           <option value="prompt">My last prompt</option>
         </select>
       </label>
+      </section>
       <p id="note">Select a chat to see its cache temperature.</p>
     </main>
     <script src="main.js"></script>
