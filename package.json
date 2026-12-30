@@ -1,39 +1,43 @@
 {
-  "name": "openchamber-prompt-cache-sidebar",
-  "version": "1.1.0",
+  "name": "openchamber-cache-temperature",
+  "version": "1.0.0",
   "license": "MIT",
-  "description": "Countdown for the selected chat’s prompt cache, in the right rail and Work Status.",
+  "description": "Shows how warm the selected chat's prompt cache is, using Claude's real lifetime where available.",
   "type": "module",
   "scripts": {
     "build": "openchamber-guest-bundle panel/main.ts panel/main.js",
     "check": "openchamber-guest-check .",
-    "test": "node --test service/activity.test.js"
+    "test": "node --test service/*.test.js panel/*.test.js"
   },
   "devDependencies": {
     "@openchamber/sdk": "2.12.1"
   },
   "openchamber": {
     "apiVersion": 1,
-    "engines": { "openchamber": ">=2.12.1" },
+    "engines": {
+      "openchamber": ">=2.12.1"
+    },
     "contributes": {
       "panel": {
-        "id": "prompt-cache-sidebar",
-        "name": "Prompt Cache",
-        "icon": "fire",
+        "id": "cache-temperature",
+        "name": "Cache Temperature",
+        "icon": "icon.svg",
         "entry": "panel/index.html",
         "mobile": true
       },
       "statusSection": {
         "entry": "panel/index.html",
-        "title": "Prompt cache",
-        "height": 184,
+        "title": "Cache temperature",
+        "height": 290,
         "defaultExpanded": true,
         "requiresProject": false
       },
       "service": {
         "entry": "service/main.js",
         "runtime": "host",
-        "provides": ["opencode"]
+        "provides": [
+          "opencode"
+        ]
       }
     }
   }

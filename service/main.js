@@ -1,5 +1,6 @@
 import { createServer } from 'node:http';
-import { estimateLifetimeMinutes, summarizeActivity } from './activity.js';
+import { defaultLifetime, summarizeActivity } from './activity.js';
+import { readClaudeCache } from './claude.js';
 
 const port = Number(process.env.OPENCHAMBER_SERVICE_PORT);
 const token = process.env.OPENCHAMBER_SERVICE_TOKEN;
@@ -45,13 +46,21 @@ createServer(async (request, response) => {
       readOpenCode(path),
     ]);
     if (!Array.isArray(recent?.data) || !Array.isArray(prompts?.data)) throw new Error('Unexpected OpenCode response');
-    const activity = summarizeActivity(recent.data, prompts.data);
+    const { promptText, completedAt, ...activity } = summarizeActivity(recent.data, prompts.data);
     const record = session?.data ?? session;
     const provider = record?.model?.providerID ?? activity.provider;
+    const model = record?.model?.id ?? activity.model;
+    const real = provider === 'claude-agent' && !activity.reset
+      ? await readClaudeCache({ directory: record?.location?.directory, promptText, promptAt: activity.promptAt, completedAt })
+        .catch(() => null)
+      : null;
     send(response, 200, {
       ...activity,
       provider,
-      automaticMinutes: estimateLifetimeMinutes(provider, Boolean(record?.parentID)),
+      callAt: real?.at ?? activity.requestAt,
+      cachedTokens: real?.cachedTokens ?? activity.cachedTokens,
+      realMinutes: real?.minutes ?? null,
+      assumed: defaultLifetime(provider, model, Boolean(record?.parentID)),
     });
   } catch {
     send(response, 502, { error: 'Could not read the selected chat’s activity' });

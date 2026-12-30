@@ -3,31 +3,46 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Prompt Cache</title>
+    <title>Cache Temperature</title>
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <main>
       <header>
-        <strong id="chat-name">Prompt Cache</strong>
+        <strong id="chat-name">Cache Temperature</strong>
         <button type="button" id="refresh" disabled>Refresh</button>
       </header>
+      <div id="reading" data-level="unknown">
+        <strong id="level">Unknown</strong>
+        <span id="left"></span>
+      </div>
+      <div id="bar" aria-hidden="true"><i id="fill"></i></div>
       <dl>
-        <div><dt>Estimated time left</dt><dd id="estimate">Unknown</dd></div>
-        <div><dt>Last prompt sent</dt><dd id="last-prompt">Unknown</dd></div>
-        <div><dt>Last model request</dt><dd id="last-request">Unknown</dd></div>
-        <div><dt>Last observed cache activity</dt><dd id="last-cache">Unknown</dd></div>
+        <div><dt>Lifetime</dt><dd id="source">Unknown</dd></div>
+        <div><dt>Cached tokens</dt><dd id="tokens">Unknown</dd></div>
+        <div><dt>Last model call</dt><dd id="last-call">Unknown</dd></div>
+        <div><dt>Last prompt</dt><dd id="last-prompt">Unknown</dd></div>
       </dl>
-      <label id="lifetime-label">Cache lifetime
+      <label>Cache lifetime
         <select id="lifetime">
           <option value="auto">Auto</option>
           <option value="5">5 minutes</option>
           <option value="30">30 minutes</option>
           <option value="60">1 hour</option>
           <option value="720">12 hours</option>
+          <option value="custom">Custom</option>
         </select>
       </label>
-      <p id="note">Select a chat to see its prompt cache activity.</p>
+      <label id="custom-label" hidden>Minutes
+        <input id="custom" type="number" min="1" max="1440" step="1" inputmode="numeric">
+      </label>
+      <label>Count from
+        <select id="from">
+          <option value="call">Last model call</option>
+          <option value="prompt">My last prompt</option>
+        </select>
+      </label>
+      <p id="note">Select a chat to see its cache temperature.</p>
     </main>
     <script src="main.js"></script>
   </body>

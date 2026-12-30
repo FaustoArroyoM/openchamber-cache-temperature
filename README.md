@@ -1,32 +1,42 @@
-# Prompt Cache Countdown for OpenChamber
+# Cache Temperature for OpenChamber
 
-See the selected chat’s prompt-cache countdown, last prompt, last model request and most recent cache activity in the right rail or Work Status.
-The timer follows the selected chat and starts at the last submitted prompt.
+See how warm the selected chat's prompt cache is: **Hot**, **Warm**, **Cooling** or **Cold**, with the time left and the cached tokens at stake.
+It shows in the right rail, on the phone and in Work Status.
 
 ## Install
 
 In OpenChamber 2.12.1 or later, open **Settings → Extensions**, paste this repository's URL into **Folder, ZIP, or URL**, and approve the local service and its read-only OpenCode access.
-Open **Prompt Cache** from the flame icon in the right rail.
-You can also show it in **Work Status**.
 
-## Cache lifetimes
+## Where the lifetime comes from
 
-**Auto** estimates one hour for a Claude Agent main chat on included Claude subscription usage, and five minutes for Claude Agent subagents and direct Anthropic API chats.
-Choose a different lifetime in the panel if your plan, usage credits or provider settings change that default.
-Your selection is saved per provider.
-For OpenAI and other providers with no usable default, Auto leaves the estimate unknown.
+| Chat | Lifetime in **Auto** |
+|---|---|
+| Claude Agent | The real 5 minutes or 1 hour, read from Claude Code's transcript |
+| Claude Agent, no transcript found | 1 hour, or 5 minutes for subagents |
+| Anthropic API | 5 minutes |
+| OpenAI GPT-5.5 and later | 30 minutes |
+| Older OpenAI models | 5 minutes |
+| Other providers | Unknown until you choose one |
 
-The extension interface does not expose OpenChamber’s model catalog or actual provider expiry timestamps.
-This timer is an estimate based on your last prompt; background requests can refresh the actual cache without moving this timer.
-The native Keep warm button and model-catalog integration are part of OpenChamber’s UI and are separate from this extension.
+The **Lifetime** row always says which of these is in use.
+You can choose another lifetime, including your own number of minutes, and it is saved per provider.
 
-## Permissions
+OpenAI publishes a minimum or typical time, not an expiry, so its cache may last longer.
+A ChatGPT subscription has no published lifetime, so the API values are an estimate for it.
 
-The local service reads the selected session and a bounded set of recent messages through OpenChamber’s approved OpenCode connection.
-It returns dates and cache status to the panel, without returning prompt or reply text.
-It never sends a model request, changes session settings or transmits data to an external service.
+## When it counts from
+
+By default it counts from the last model call, because each call refreshes the cache.
+You can count from your last prompt instead.
+Keep-alive requests are not counted.
+
+## Privacy and permissions
+
+The local service runs with your user's access, like every OpenChamber extension service.
+It reads the selected chat through OpenChamber's approved OpenCode connection.
+For Claude Agent chats it also reads the end of Claude Code's transcript files in that chat's folder (`~/.claude*/projects`), only to find the cache lifetime and token counts.
+It does not read OpenCode's database, send model requests, change settings or send data anywhere.
 
 ## Build from source
 
-Run `bun install`, `bun run build`, `bun run check` and `bun run test` in this folder.
-Use **Settings → Extensions** to add the folder during development.
+`bun install`, `bun run build`, `bun run check`, `bun run test`.
